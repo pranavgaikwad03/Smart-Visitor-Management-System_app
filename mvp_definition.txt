@@ -1,0 +1,187 @@
+VERIGO VISITOR MANAGEMENT SYSTEM - MVP DEFINITION
+==================================================
+
+MVP (Minimum Viable Product) SCOPE
+-----------------------------------
+
+The MVP focuses on the absolute core functionality needed to manage visitors
+in a basic but functional way. It solves the primary problem: tracking who
+enters and exits a facility.
+
+CRITICAL MVP FEATURES (Must Have)
+----------------------------------
+
+1. VISITOR CHECK-IN
+   ✓ Form-based registration
+   ✓ Required fields: Name, Company, Purpose, Host Name, Phone
+   ✓ Form validation
+   ✓ Automatic timestamp on check-in
+   ✓ Success feedback
+   Status: IMPLEMENTED
+
+2. VISITOR CHECK-OUT
+   ✓ Ability to mark visitors as checked out
+   ✓ Automatic timestamp on check-out
+   ✓ Visual indication of checked-out status
+   Status: IMPLEMENTED
+
+3. VISITOR LIST VIEW
+   ✓ Display all visitors
+   ✓ Show visitor details (name, company, purpose, host, times)
+   ✓ Filter/identify active vs checked-out visitors
+   Status: IMPLEMENTED
+
+4. BASIC DASHBOARD
+   ✓ Active visitors count (currently checked-in)
+   ✓ Today's check-ins count
+   ✓ List of active visitors
+   Status: IMPLEMENTED
+   Note: Weekly charts and detailed stats can be deferred
+
+5. DATA PERSISTENCE ⚠️ CRITICAL MISSING FEATURE
+   ✗ Currently data is lost on app restart
+   ✗ MVP MUST have persistent storage
+   Action Required: Implement local database (SQLite/Hive) or file-based storage
+
+6. BASIC ROLE SYSTEM
+   ✓ Guard role (can check-in visitors)
+   ✓ Role indicator in UI
+   Status: IMPLEMENTED
+   Note: Resident role can be simplified or deferred for MVP
+
+NICE-TO-HAVE FOR MVP (Can Defer)
+---------------------------------
+
+1. FACE CAPTURE & IDENTIFICATION
+   - Advanced feature, not essential for basic visitor tracking
+   - Can be added in v1.1 or v2.0
+   Status: Can defer
+
+2. DETAILED STATISTICS
+   - Weekly charts, historical analytics
+   - Basic counts are sufficient for MVP
+   Status: Can defer
+
+3. ADVANCED UI FEATURES
+   - Hero animations, zoom viewers, gradients
+   - Basic functional UI is sufficient
+   Status: Can defer (but current UI is fine to keep)
+
+4. RESIDENT ROLE
+   - View-only access for residents
+   - Can start with Guard role only
+   Status: Can defer
+
+5. SEARCH & FILTER
+   - Basic list view is sufficient for MVP
+   Status: Can defer
+
+MVP REQUIREMENTS SUMMARY
+------------------------
+
+MUST HAVE (MVP):
+✓ Visitor Check-in form
+✓ Visitor Check-out functionality
+✓ Visitor list view
+✓ Basic dashboard (active visitors, today's count)
+✓ Data persistence (CRITICAL - needs implementation)
+✓ Guard role access
+✓ Basic navigation
+
+CAN DEFER:
+- Face capture/identification
+- Advanced statistics/charts
+- Resident role
+- Search/filter capabilities
+- Advanced UI animations
+- Data export
+- Multi-site support
+
+MVP TECHNICAL REQUIREMENTS
+--------------------------
+
+1. DATA PERSISTENCE (HIGH PRIORITY)
+   Options:
+   a) SQLite database (recommended for MVP)
+   b) Hive (NoSQL, lightweight)
+   c) SharedPreferences + JSON (simple but limited)
+   d) File-based storage (JSON/CSV)
+
+   Recommendation: SQLite with sqflite package
+   - Reliable, scalable
+   - Good performance
+   - Easy to query and filter later
+
+2. BASIC ERROR HANDLING
+   ✓ Already implemented (try-catch blocks)
+   Status: OK
+
+3. CROSS-PLATFORM SUPPORT
+   ✓ Flutter already provides this
+   Status: OK
+
+4. BASIC VALIDATION
+   ✓ Form validation implemented
+   Status: OK
+
+MVP SUCCESS CRITERIA
+--------------------
+
+The MVP is complete when:
+1. ✓ Guards can check-in visitors with required information
+2. ✓ Visitors can be checked out
+3. ✓ Active visitors can be viewed in a list
+4. ✓ Dashboard shows basic counts (active, today's check-ins)
+5. ✗ Data persists across app restarts (NEEDS IMPLEMENTATION)
+6. ✓ App works on at least one platform (mobile/desktop/web)
+
+MVP TIMELINE PRIORITIES
+-----------------------
+
+Phase 1 (MVP Core - Week 1):
+1. Implement data persistence (SQLite/Hive)
+2. Test check-in/check-out flow
+3. Verify data survives app restart
+4. Basic testing on target platform
+
+Phase 2 (MVP Polish - Week 2):
+1. Fix any bugs from Phase 1
+2. Improve error messages
+3. Add loading states if needed
+4. User acceptance testing
+
+Phase 3 (Post-MVP):
+1. Add face capture feature
+2. Add advanced statistics
+3. Add search/filter
+4. Add resident role
+5. Add data export
+
+CURRENT MVP STATUS
+------------------
+
+Implemented: ~85%
+Missing Critical: Data Persistence (15%)
+
+RECOMMENDATION
+--------------
+
+Your app is very close to MVP! The main blocker is data persistence.
+Once you implement local storage (SQLite recommended), you'll have a
+functional MVP that can be used in real scenarios.
+
+Estimated effort to complete MVP: 1-2 days
+- Add SQLite/Hive dependency
+- Create database schema
+- Implement save/load methods
+- Update VisitorProvider to use persistent storage
+- Test persistence across restarts
+
+
+
+
+
+
+
+
+

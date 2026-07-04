@@ -1,0 +1,212 @@
+VERIGO VISITOR MANAGEMENT SYSTEM - CURRENT FEATURES
+===================================================
+
+CORE FEATURES (Currently Implemented)
+------------------------------------
+
+1. DASHBOARD SCREEN
+   • Real-time visitor statistics display
+   • Total Visitors count
+   • Active Visitors count (currently checked-in)
+   • Today's Check-ins count
+   • Today's Check-outs count
+   • Weekly Activity Chart (Last 7 days bar chart)
+   • Active Visitors List (shows up to 8 active visitors)
+   • Recent Visitors List (shows last 5 visitors)
+   • Quick action buttons for navigation
+   • Role-based UI (different buttons for Guard vs Resident)
+
+2. VISITOR CHECK-IN
+   • Form-based visitor registration
+   • Required fields: Full Name, Company, Purpose, Host Name, Phone Number
+   • Form validation (all fields mandatory)
+   • Optional face image capture
+   • Automatic timestamp assignment (check-in time)
+   • Visitor object creation and storage
+   • Success notification after check-in
+   • Automatic navigation back to dashboard
+
+3. FACE CAPTURE
+   • Camera integration (front camera preferred)
+   • Real-time camera preview
+   • Image capture on button press
+   • Automatic image preprocessing:
+     - Resize to 256px width
+     - JPEG compression (85% quality)
+   • Platform-specific storage:
+     - Mobile/Desktop: Saved to app documents directory
+     - Web: Stored in-memory with unique key
+   • Timestamp-based unique file naming
+   • Returns image path/key for visitor association
+
+4. FACE IDENTIFICATION/MATCHING
+   • Face capture interface for query image
+   • Image preprocessing pipeline:
+     - Resize to 64x64 pixels
+     - Grayscale conversion
+   • Similarity calculation algorithm:
+     - Pixel-by-pixel comparison (Manhattan distance)
+     - Similarity score: 1.0 - (diff / max_diff)
+   • Matching against all stored visitor faces
+   • Ranking by similarity score (descending)
+   • Threshold filtering (80% similarity minimum)
+   • Display matched visitors with details
+   • Quick check-out option from match results
+
+5. VISITOR MANAGEMENT
+   • Complete visitor list view
+   • Visitor details display:
+     - Profile photo (if captured)
+     - Full name, company, purpose
+     - Host name
+     - Check-in time
+     - Check-out time (if checked out)
+   • Check-out functionality
+   • Visitor detail screen with:
+     - Large profile photo (with zoom capability)
+     - Complete visitor information
+     - Formatted date/time display
+   • Visual indicators for checked-out visitors
+
+6. ROLE-BASED ACCESS CONTROL
+   • Two roles: Guard and Resident
+   • Role switching functionality
+   • Role indicator in app bar
+   • Conditional UI elements:
+     - Guard: Can check-in visitors, use face identify
+     - Resident: View-only access (no check-in/face identify)
+   • Role persistence during session
+
+7. STATISTICS & ANALYTICS
+   • Real-time dashboard metrics
+   • Daily statistics calculation:
+     - Today's check-ins
+     - Today's check-outs
+   • Weekly activity visualization:
+     - 7-day bar chart
+     - Normalized bar heights
+     - Day labels (first letter of weekday)
+   • Active visitor tracking
+   • Historical visitor data (session-based)
+
+8. USER INTERFACE FEATURES
+   • Material Design 3 theme
+   • Responsive layout:
+     - Mobile: Drawer navigation
+     - Desktop/Wide screens: Navigation Rail
+   • Hero animations for face images
+   • Interactive image viewer (pinch-to-zoom)
+   • Color-coded role indicators
+   • Card-based layout design
+   • Gradient background with decorative blobs
+   • Consistent button styling
+   • Form input validation feedback
+   • Snackbar notifications
+
+9. NAVIGATION SYSTEM
+   • Named route navigation
+   • Five main routes:
+     - Dashboard (/)
+     - Check-in (/checkin)
+     - Visitors (/visitors)
+     - Face Capture (/face-capture)
+     - Face Match (/face-match)
+   • Drawer navigation (mobile)
+   • Navigation Rail (desktop)
+   • Floating Action Button (Visitors screen)
+   • Back navigation support
+
+10. STATE MANAGEMENT
+    • Provider pattern implementation
+    • VisitorProvider for visitor data:
+      - Add visitor
+      - Check-out visitor
+      - Reactive UI updates
+    • RoleProvider for role management:
+      - Role switching
+      - Role state persistence
+    • ChangeNotifier for reactive updates
+    • Unmodifiable list exposure for data safety
+
+11. IMAGE PROCESSING
+    • Image decoding (JPEG support)
+    • Image resizing (bilinear interpolation)
+    • Grayscale conversion
+    • JPEG encoding with quality control
+    • Platform-agnostic image loading
+    • In-memory image store for web
+    • File-based storage for mobile/desktop
+
+12. DATA STRUCTURES
+    • Visitor model with:
+      - Personal information (name, company, purpose)
+      - Contact details (phone, host)
+      - Timestamps (check-in, check-out)
+      - Optional face image reference
+    • List-based visitor storage
+    • Computed properties (isCheckedOut)
+    • Date/time formatting (Intl package)
+
+13. PLATFORM SUPPORT
+    • Cross-platform Flutter app
+    • Mobile support (Android/iOS)
+    • Desktop support (Windows/macOS/Linux)
+    • Web support with:
+      - In-memory image storage
+      - Camera API integration
+      - Platform-specific file handling
+
+14. ERROR HANDLING
+    • Try-catch blocks for file operations
+    • Null safety checks
+    • Mounted state checks before navigation
+    • Graceful fallbacks for missing images
+
+15. DATE/TIME FEATURES
+    • Automatic timestamp on check-in
+    • Automatic timestamp on check-out
+    • Formatted date display (MMM d, HH:mm)
+    • Today's date calculation
+    • Weekly date range generation
+    • Time-based filtering and queries
+
+TECHNICAL FEATURES
+------------------
+• Flutter framework (Dart language)
+• Provider state management
+• Camera plugin integration
+• Image processing library
+• Path provider for file storage
+• Internationalization (Intl) for date formatting
+• Material Design 3 components
+• Responsive design patterns
+• Hero animations
+• Interactive viewer widgets
+
+UI/UX FEATURES
+--------------
+• Modern, clean interface
+• Consistent color scheme
+• Rounded corners and shadows
+• Smooth animations
+• Loading indicators
+• Empty state messages
+• Visual feedback on actions
+• Accessible touch targets
+• Responsive breakpoints (1000px)
+
+LIMITATIONS (What's NOT Currently Implemented)
+----------------------------------------------
+• No persistent storage (data lost on app restart)
+• No backend/server integration
+• No user authentication
+• No data export functionality
+• No search/filter capabilities
+• No visitor editing/deletion
+• No multi-site/building support
+• No reporting beyond dashboard stats
+• No notification system
+• No audit logging
+• No data backup/restore
+
+

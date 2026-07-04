@@ -1,0 +1,331 @@
+VERIGO VISITOR MANAGEMENT SYSTEM - FLOWCHARTS FOR PPT
+================================================================
+
+1. FACE RECOGNITION ALGORITHM FLOWCHART
+========================================
+
+START
+  │
+  ▼
+┌─────────────────┐
+│ Capture Image   │
+│ from Camera     │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Resize Image    │
+│ to 256px width  │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Convert to      │
+│ Grayscale       │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Save Image      │
+│ with Timestamp  │
+└─────────────────┘
+  │
+  ▼
+END
+
+Algorithm Details:
+- Uses camera controller to capture image
+- Resizes using bilinear interpolation
+- Converts RGB to grayscale
+- Saves with unique timestamp filename
+- Complexity: O(n²) where n = image dimensions
+
+2. FACE MATCHING ALGORITHM FLOWCHART
+====================================
+
+START
+  │
+  ▼
+┌─────────────────┐
+│ Load Target     │
+│ Image           │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Resize to 64x64 │
+│ & Grayscale     │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Get All Visitors│
+│ with Face Images│
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ FOR EACH Visitor│
+│ Image           │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Resize Visitor  │
+│ Image to 64x64  │
+│ & Grayscale     │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Calculate Pixel │
+│ Difference      │
+│ (Manhattan Dist)│
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Calculate       │
+│ Similarity Score│
+│ (1 - diff/max)  │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Add to Scores   │
+│ List            │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ More Images?    │
+└─────────────────┘
+  │ YES
+  └───────────────┐
+  │ NO            │
+  ▼               │
+┌─────────────────┐│
+│ Sort by Score   ││
+│ (Descending)    ││
+└─────────────────┘│
+  │               │
+  ▼               │
+┌─────────────────┐│
+│ Filter Matches  ││
+│ (Score > 0.80)  ││
+└─────────────────┘│
+  │               │
+  ▼               │
+┌─────────────────┐│
+│ Display Results ││
+└─────────────────┘│
+  │               │
+  ▼               │
+END               │
+
+Algorithm Details:
+- Pixel-by-pixel comparison using Manhattan distance
+- Similarity formula: 1.0 - (total_difference / max_possible_difference)
+- Threshold: 80% similarity for matches
+- Complexity: O(n²) for each comparison
+
+3. VISITOR CHECK-IN PROCESS FLOWCHART
+=====================================
+
+START
+  │
+  ▼
+┌─────────────────┐
+│ User Clicks     │
+│ "New Check-in"  │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Fill Form       │
+│ (Name, Company, │
+│ Purpose, Host,  │
+│ Phone)          │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Validate Form   │
+│ Fields          │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Valid?          │
+└─────────────────┘
+  │ NO
+  └───────────────┐
+  │ YES           │
+  ▼               │
+┌─────────────────┐│
+│ Optional:       ││
+│ Capture Face    ││
+│ Image?          ││
+└─────────────────┘│
+  │ YES            │
+  ▼                │
+┌─────────────────┐│
+│ Open Camera     ││
+│ Interface       ││
+└─────────────────┘│
+  │                │
+  ▼                │
+┌─────────────────┐│
+│ Capture &       ││
+│ Process Image   ││
+└─────────────────┘│
+  │                │
+  ▼                │
+┌─────────────────┐│
+│ Create Visitor  ││
+│ Object          ││
+└─────────────────┘│
+  │                │
+  ▼                │
+┌─────────────────┐│
+│ Add to Visitor  ││
+│ List (Insert    ││
+│ at Index 0)     ││
+└─────────────────┘│
+  │                │
+  ▼                │
+┌─────────────────┐│
+│ Show Success    ││
+│ Message         ││
+└─────────────────┘│
+  │                │
+  ▼                │
+┌─────────────────┐│
+│ Return to       ││
+│ Dashboard       ││
+└─────────────────┘│
+  │                │
+  ▼                │
+END                │
+
+4. WEEKLY ACTIVITY CHART GENERATION FLOWCHART
+============================================
+
+START
+  │
+  ▼
+┌─────────────────┐
+│ Get Current     │
+│ Date            │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Generate 7 Days │
+│ Array (Today    │
+│ - 6 days)       │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ FOR EACH Day    │
+│ in Array        │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Count Visitors  │
+│ who checked in  │
+│ on this day     │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ Add Count to    │
+│ Counts Array    │
+└─────────────────┘
+  │
+  ▼
+┌─────────────────┐
+│ More Days?      │
+└─────────────────┘
+  │ YES
+  └───────────────┐
+  │ NO            │
+  ▼               │
+┌─────────────────┐│
+│ Find Maximum    ││
+│ Count Value     ││
+└─────────────────┘│
+  │               │
+  ▼               │
+┌─────────────────┐│
+│ FOR EACH Count  ││
+│ Calculate Bar   ││
+│ Height:         ││
+│ (count/max)*80  ││
+└─────────────────┘│
+  │               │
+  ▼               │
+┌─────────────────┐│
+│ Render Bar      ││
+│ Chart           ││
+└─────────────────┘│
+  │               │
+  ▼               │
+END               │
+
+5. SYSTEM ARCHITECTURE FLOWCHART
+=================================
+
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   Dashboard     │    │  Check-in       │    │  Face Capture   │
+│   Screen        │◀──▶│  Screen         │◀──▶│  Screen         │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+         │                       │                       │
+         ▼                       ▼                       ▼
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│ VisitorProvider │    │ Form Validation│    │ Camera          │
+│ (State Mgmt)    │    │ Algorithm       │    │ Controller      │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+         │                       │                       │
+         ▼                       ▼                       ▼
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│ Visitor List    │    │ Visitor Object  │    │ Image Processing│
+│ (Data Structure)│    │ Creation        │    │ Pipeline        │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+         │                       │                       │
+         ▼                       ▼                       ▼
+┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│ Statistics      │    │ Face Match      │    │ File Storage    │
+│ Calculation     │    │ Algorithm       │    │ System          │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+
+HOW TO USE THESE FLOWCHARTS:
+============================
+
+1. Copy the text and paste into:
+   - Mermaid Live Editor (mermaid.live)
+   - Draw.io (diagrams.net)
+   - Lucidchart
+   - PowerPoint SmartArt
+
+2. For Mermaid syntax, use the code blocks provided above
+
+3. For PowerPoint, use these as templates to create professional flowcharts
+
+4. Each flowchart shows the complete algorithm flow with decision points and processes
+
+TECHNICAL SPECIFICATIONS:
+========================
+
+- Face Recognition: O(n²) complexity
+- Image Processing: Bilinear interpolation resizing
+- Data Structures: List-based visitor storage
+- State Management: Observer pattern with Provider
+- File Operations: Timestamp-based unique naming
+- Similarity Threshold: 80% for face matching
+
+
+
+

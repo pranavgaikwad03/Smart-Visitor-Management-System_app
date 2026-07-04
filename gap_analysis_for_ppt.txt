@@ -1,0 +1,98 @@
+VERIGO VISITOR MANAGEMENT SYSTEM - GAP ANALYSIS
+================================================
+
+CURRENT STATE (Baseline)
+------------------------
+• Frontend-only Flutter app (no backend)
+• Data stored in memory only
+• Images saved locally (mobile/desktop), in-memory on web
+• Basic features: check-in/out, visitor list, face capture, simple matching
+• State management via Provider
+• Material 3 UI with responsive layout
+
+DESIRED STATE (Target)
+----------------------
+• Reliable, privacy-compliant visitor management system
+• Persistent data storage across sessions
+• Accurate face recognition
+• Admin controls and reporting
+• Multi-platform support (web, mobile, desktop)
+
+GAP ANALYSIS (25-30 Lines)
+--------------------------
+
+1. DATA PERSISTENCE
+   Gap: No persistent storage; data lost on app restart
+   Impact: Demo-only, not production-ready
+
+2. FACE RECOGNITION ACCURACY
+   Gap: Pixel-diff heuristic; sensitive to lighting/pose
+   Impact: False matches/misses; not production-grade
+
+3. WEB COMPATIBILITY
+   Gap: File I/O unavailable; camera permission UX fragile
+   Impact: Broken flows on web without graceful fallbacks
+
+4. SECURITY & PRIVACY
+   Gap: No authentication, role enforcement, consent capture, retention policy
+   Impact: Privacy risk; non-compliant for enterprise
+
+5. ADMIN FEATURES
+   Gap: No user accounts, site/building segregation, blacklist/watchlist
+   Impact: Limited operational control
+
+6. REPORTING & ANALYTICS
+   Gap: No historical persistence, exports, scheduled reports
+   Impact: Poor operational insights; no KPIs beyond session
+
+7. RELIABILITY & PERFORMANCE
+   Gap: No background processing, caching, error telemetry
+   Impact: Jank on heavy images; hard to debug in field
+
+8. ACCESSIBILITY & LOCALIZATION
+   Gap: Limited a11y, single-language UI
+   Impact: Excludes users; harder adoption
+
+9. TESTING & CI/CD
+   Gap: No automated tests, no release processes
+   Impact: Regressions; slow delivery; fragile releases
+
+10. DOCUMENTATION
+    Gap: No user/ops documentation; no data retention policy
+    Impact: Onboarding and compliance hurdles
+
+RECOMMENDATIONS (Prioritized)
+------------------------------
+
+QUICK WINS (1-2 weeks):
+• Add local persistence: Hive/Isar (mobile/desktop), IndexedDB for web
+• Improve web UX: permission prompts, fallbacks; persist in-memory images
+• Add search/filter/sort; CSV export
+• Basic error handling/logging; snackbar patterns
+
+SHORT TERM (2-4 weeks):
+• Authentication + role-based UI gates (Firebase Auth/Supabase)
+• Replace pixel-diff with face embeddings (TFLite or Firebase ML Kit)
+• Accessibility pass (labels, contrast), basic i18n
+• Automated tests (widget/unit) and CI
+
+MEDIUM TERM (4-8 weeks):
+• Backend integration (Firestore/Supabase): visitors, images, audit logs
+• Admin console (blacklist/watchlist, site segmentation)
+• Reporting: time-series dashboards, scheduled exports
+• Data retention and consent workflows
+
+LONG TERM (8+ weeks):
+• Liveness detection/anti-spoofing; multi-image enrollment
+• Offline-first with conflict resolution; multi-tenant
+• Observability (Sentry/Crashlytics), feature flags, full CD pipeline
+
+SUCCESS METRICS
+---------------
+• Data Durability: 0 data loss across restarts/web refresh
+• Recognition: >95% match rate, <2% false positives
+• Web Success Rate: >98% successful capture after permission prompts
+• Performance: <1% crash rate; <200ms median image preprocessing
+• User Experience: Time to check-in <15s; >90% positive UX feedback
+
+

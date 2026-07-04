@@ -1,0 +1,73 @@
+flowchart TB
+  %% System sets and state
+  subgraph System_Definitions
+    V[V: Visitors]
+    I[I: Images]
+    R[R: Roles (guard, resident)]
+    ST[S(t) = <V(t), R(t)>]
+  end
+
+  %% Visitor tuple
+  subgraph Visitor_Tuple
+    VT[For each v in V:\nv = <name, company, purpose, host, phone, t_in, t_out(optional), i_v(optional)>]
+  end
+
+  %% Operations
+  subgraph Operations
+    CI[Check-in: CI(form, t) -> v\nV(t+) = {v} U V(t)]
+    CO[Check-out: CO(v, t) -> v_out with v_out.t_out = t]
+  end
+
+  %% Image processing and features
+  subgraph Image_Pipeline
+    RZ[Resize r: I -> I256 (width=256)]
+    DOW[Downscale d: I -> I64 (width=64)]
+    GR[Grayscale g: I -> G]
+    PHI[Feature map phi(x) = g(d(x)) ~ R(64x64)]
+  end
+
+  %% Similarity and matching
+  subgraph Matching
+    SDEF[Similarity s(A,B) = 1 - (sum|Aij - Bij|)/(255*w*h)]
+    THR[Threshold tau = 0.80]
+    RANK[Rank by score s; Matches = score >= tau]
+  end
+
+  %% Analytics (dashboard)
+  subgraph Analytics
+    D0[d0 = startOfToday]
+    CIN[C_in = count(v where v.t_in >= d0)]
+    COUT[C_out = count(v where v.t_out != null and v.t_out >= d0)]
+    WEEK[Weekly:\nfor k=0..6:\nc_k = count(v where day_k <= v.t_in < day_k+1)\nh_k = H * c_k / max(1, max_j c_j)]
+  end
+
+  %% App UI (frontend only)
+  subgraph App_UI_Flutter
+    DASH[Dashboard]
+    CHECKIN[Check-in Form]
+    VISITORS[Visitors List]
+    FACEID[Face Identify]
+    ROLE[Role Switch]
+  end
+
+  %% Data/state flow
+  App_UI_Flutter --> CHECKIN --> CI --> V
+  App_UI_Flutter --> VISITORS --> CO --> V
+  App_UI_Flutter --> FACEID --> Image_Pipeline
+  V -->|load i_v| Image_Pipeline
+  Image_Pipeline --> PHI --> Matching
+  Matching --> App_UI_Flutter
+
+  %% State and analytics binding
+  ROLE --> R --> ST
+  V --> ST
+  ST --> DASH
+  DASH --> Analytics
+  Analytics --> App_UI_Flutter
+
+  %% Relations
+  V --- Visitor_Tuple
+  R --- App_UI_Flutter
+
+
+

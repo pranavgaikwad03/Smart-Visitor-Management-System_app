@@ -1,0 +1,45 @@
+# Local / staging stack: API + MySQL
+# Usage:
+#   cp verigo_backend/.env.example .env
+#   Edit .env (set MYSQL_ROOT_PASSWORD, JWT_SECRET_KEY, etc.)
+#   docker compose up -d --build
+# API: http://localhost:8000  |  Docs: http://localhost:8000/docs
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-changeme}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-verigo}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-p${MYSQL_ROOT_PASSWORD:-changeme}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  api:
+    build:
+      context: ./verigo_backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: mysql+pymysql://root:${MYSQL_ROOT_PASSWORD:-changeme}@db:3306/${MYSQL_DATABASE:-verigo}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production}
+      SWAGGER_USERNAME: ${SWAGGER_USERNAME:-verigo_admin}
+      SWAGGER_PASSWORD: ${SWAGGER_PASSWORD:-change-me}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      SQL_ECHO: ${SQL_ECHO:-false}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:

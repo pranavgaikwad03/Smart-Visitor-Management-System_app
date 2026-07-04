@@ -1,0 +1,56 @@
+name: Build Flutter APKs
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: 'Production API URL (no trailing slash)'
+        required: true
+        default: 'https://api.yourdomain.com'
+  push:
+    tags:
+      - 'v*'
+
+env:
+  API_BASE_URL: ${{ github.event.inputs.api_base_url || 'https://api.yourdomain.com' }}
+
+jobs:
+  build-apks:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: verigo_guard
+            path: verigo_frontend/verigo_guard
+            artifact: verigo-guard-apk
+          - app: verigo_resident
+            path: verigo_frontend/verigo_resident
+            artifact: verigo-resident-apk
+          - app: verigo_society_admin
+            path: verigo_frontend/verigo_society_admin
+            artifact: verigo-society-admin-apk
+          - app: verigo_super_admin
+            path: verigo_frontend/verigo_super_admin
+            artifact: verigo-super-admin-apk
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build ${{ matrix.app }} release APK
+        working-directory: ${{ matrix.path }}
+        run: |
+          flutter pub get
+          flutter build apk --release \
+            --dart-define=API_BASE_URL=${{ env.API_BASE_URL }}
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.path }}/build/app/outputs/flutter-apk/app-release.apk

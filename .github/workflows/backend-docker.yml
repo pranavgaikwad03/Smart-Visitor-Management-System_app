@@ -1,0 +1,33 @@
+name: Backend Docker
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'verigo_backend/**'
+      - 'docker-compose.yml'
+      - '.github/workflows/backend-docker.yml'
+  pull_request:
+    paths:
+      - 'verigo_backend/**'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build API image
+        run: docker build -t verigo-api ./verigo_backend
+
+      - name: Smoke test container
+        run: |
+          docker run -d --name verigo-api-test \
+            -e DATABASE_URL=mysql+pymysql://root:test@localhost:3306/verigo \
+            -e JWT_SECRET_KEY=ci-test-secret \
+            -p 8000:8000 \
+            verigo-api
+          sleep 8
+          curl -sf http://localhost:8000/health
+          docker stop verigo-api-test

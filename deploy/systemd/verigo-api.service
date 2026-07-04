@@ -1,0 +1,25 @@
+# Install on VPS (after cloning repo to /opt/verigo):
+#   sudo cp deploy/systemd/verigo-api.service /etc/systemd/system/
+#   sudo nano /etc/systemd/system/verigo-api.service   # adjust paths if needed
+#   sudo cp verigo_backend/.env.example /opt/verigo/verigo_backend/.env
+#   sudo nano /opt/verigo/verigo_backend/.env
+#   cd /opt/verigo/verigo_backend && python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now verigo-api
+
+[Unit]
+Description=VeriGo FastAPI backend
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/verigo/verigo_backend
+EnvironmentFile=/opt/verigo/verigo_backend/.env
+ExecStart=/opt/verigo/verigo_backend/venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
