@@ -22,7 +22,9 @@ from schemas import (
 )
 
 router = APIRouter(prefix="/auth", tags=["auth"])
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "your-secret-key-change-in-production")
+SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("JWT_SECRET_KEY must be set in the environment")
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 60 * 24  # 24 hours
 RESET_TOKEN_EXPIRE_MINUTES = 60

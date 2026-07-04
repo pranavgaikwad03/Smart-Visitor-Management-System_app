@@ -22,7 +22,7 @@ uvicorn main:app --reload
      ```json
      {
        "email": "guard@test.com",
-       "password": "Test123!@#",
+       "password": "<test-password>",
        "full_name": "Test Guard",
        "phone_number": "+1234567890",
        "role": "GUARD"
@@ -35,7 +35,7 @@ uvicorn main:app --reload
      ```json
      {
        "email": "guard@test.com",
-       "password": "Test123!@#"
+       "password": "<test-password>"
      }
      ```
    - Execute. You should get a **token** and user data in the response.
@@ -45,10 +45,10 @@ uvicorn main:app --reload
 
 ```bash
 # Register
-curl -X POST http://127.0.0.1:8000/api/v1/auth/register -H "Content-Type: application/json" -d "{\"email\":\"guard@test.com\",\"password\":\"Test123!@#\",\"full_name\":\"Test Guard\",\"role\":\"GUARD\"}"
+curl -X POST http://127.0.0.1:8000/api/v1/auth/register -H "Content-Type: application/json" -d "{\"email\":\"guard@test.com\",\"password\":\"<test-password>\",\"full_name\":\"Test Guard\",\"role\":\"GUARD\"}"
 
 # Login
-curl -X POST http://127.0.0.1:8000/api/v1/auth/login -H "Content-Type: application/json" -d "{\"email\":\"guard@test.com\",\"password\":\"Test123!@#\"}"
+curl -X POST http://127.0.0.1:8000/api/v1/auth/login -H "Content-Type: application/json" -d "{\"email\":\"guard@test.com\",\"password\":\"<test-password>\"}"
 ```
 
 ---
@@ -81,13 +81,13 @@ Pick a device (Chrome, Windows, or an Android/iOS emulator). The app opens on th
 The **Guard app** is wired to the backend for login and register.
 
 1. **Start the backend** (section 1): `uvicorn main:app --reload`.
-2. **Register a user** via Swagger: http://127.0.0.1:8000/docs → **POST /api/v1/auth/register** with role `GUARD` (e.g. email `guard@test.com`, password `Test123!@#`).
+2. **Register a user** via Swagger: http://127.0.0.1:8000/docs → **POST /api/v1/auth/register** with role `GUARD` (e.g. email `guard@test.com`, password `<test-password>`).
 3. **Set the API base URL** in the Guard app:
    - **Android emulator:** already set to `http://10.0.2.2:8000` in `verigo_frontend/verigo_guard/lib/config/api_config.dart`.
    - **Chrome or Windows:** open `api_config.dart` and use:
      - `const String apiBaseUrl = 'http://127.0.0.1:8000';`
 4. Run the Guard app: `cd verigo_frontend\verigo_guard` → `flutter pub get` → `flutter run`.
-5. Log in with the same email and password (e.g. `guard@test.com` / `Test123!@#`). You should land on the dashboard.
+5. Log in with the same email and password (e.g. `guard@test.com` / `<test-password>`). You should land on the dashboard.
 
 ---
 

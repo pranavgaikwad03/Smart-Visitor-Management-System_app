@@ -9,12 +9,12 @@ from sqlalchemy import create_engine
 load_dotenv()
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-# MySQL. Example: mysql+pymysql://root:YOUR_PASSWORD@localhost:3306/verigo
+# MySQL. Set this in .env, for example:
+# DATABASE_URL=mysql+pymysql://<user>:<password>@localhost:3306/verigo
 # Create the database first: CREATE DATABASE verigo;
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "mysql+pymysql://root:password@localhost:3306/verigo",
-)
+DATABASE_URL = os.getenv("DATABASE_URL")
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL must be set in the environment")
 
 engine = create_engine(
     DATABASE_URL,

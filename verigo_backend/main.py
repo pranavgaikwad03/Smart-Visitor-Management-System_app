@@ -29,7 +29,9 @@ app = FastAPI(
 
 docs_security = HTTPBasic()
 SWAGGER_USERNAME = os.getenv("SWAGGER_USERNAME", "verigo_admin")
-SWAGGER_PASSWORD = os.getenv("SWAGGER_PASSWORD", "Gaikwad@123")
+SWAGGER_PASSWORD = os.getenv("SWAGGER_PASSWORD")
+if not SWAGGER_PASSWORD:
+    raise RuntimeError("SWAGGER_PASSWORD must be set in the environment")
 
 
 def verify_docs_access(credentials: HTTPBasicCredentials = Depends(docs_security)):

@@ -1,11 +1,12 @@
 """Quick test of POST /api/v1/auth/register for Super Admin."""
 import urllib.request
 import json
+import os
 
 url = "http://127.0.0.1:8000/api/v1/auth/register"
 data = json.dumps({
     "email": "testadmin@verigo.test",
-    "password": "Test123!@#",
+    "password": os.environ["VERIGO_TEST_PASSWORD"],
     "full_name": "Test Super Admin",
     "role": "SUPER_ADMIN",
 }).encode()

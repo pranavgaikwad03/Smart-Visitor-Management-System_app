@@ -15,7 +15,9 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import ApiClient, User
 
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "your-secret-key-change-in-production")
+SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("JWT_SECRET_KEY must be set in the environment")
 ALGORITHM = "HS256"
 
 bearer_scheme = HTTPBearer(auto_error=False)
