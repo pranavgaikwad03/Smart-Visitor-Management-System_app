@@ -1,16 +1,22 @@
-# first_app
+Smart Visitor Management - Resident App
 
-A new Flutter project.
+A Flutter-based mobile application for residential communities that enables secure visitor management, resident approvals, real-time notifications, and role-based access through a modern and intuitive interface.
 
-## Getting Started
+Features
+Secure authentication,
+Visitor approval and rejection,
+Real-time notifications,
+Visitor history,
+Role-based access,
+REST API integration,
+Tech Stack
+Flutter
+Dart
+FastAPI
+MySQL
 
-This project is a starting point for a Flutter application.
+Copyright
 
-A few resources to get you started if this is your first Flutter project:
+© 2026 Pranav Gaikwad. All rights reserved.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+This repository is provided for demonstration and portfolio purposes only. No part of this project may be copied, modified, distributed, or used without prior written permission from the author.
